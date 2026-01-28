@@ -106,11 +106,11 @@
 
 ### Implementation for User Story 4
 
-- [ ] T022 [US4] Implement calculate_region_sales(df) function grouping by region and summing total_amount in app.py
-- [ ] T023 [US4] Create region bar chart using plotly.express.bar() with horizontal orientation in app.py
-- [ ] T024 [US4] Sort bars by sales value descending (highest at top) in app.py
-- [ ] T025 [US4] Add chart title "Sales by Region" and configure tooltips in app.py
-- [ ] T026 [US4] Arrange category and region charts side-by-side using st.columns() in app.py
+- [x] T022 [US4] Implement calculate_region_sales(df) function grouping by region and summing total_amount in app.py
+- [x] T023 [US4] Create region bar chart using plotly.express.bar() with horizontal orientation in app.py
+- [x] T024 [US4] Sort bars by sales value descending (highest at top) in app.py
+- [x] T025 [US4] Add chart title "Sales by Region" and configure tooltips in app.py
+- [x] T026 [US4] Arrange category and region charts side-by-side using st.columns() in app.py
 
 **Checkpoint**: User Story 4 complete - region breakdown chart displays next to category chart
 

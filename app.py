@@ -62,6 +62,13 @@ def calculate_category_sales(df: pd.DataFrame) -> pd.DataFrame:
     return category.sort_values("sales", ascending=True)
 
 
+def calculate_region_sales(df: pd.DataFrame) -> pd.DataFrame:
+    """Calculate total sales by region, sorted descending."""
+    region = df.groupby("region")["total_amount"].sum().reset_index()
+    region.columns = ["region", "sales"]
+    return region.sort_values("sales", ascending=True)
+
+
 def main():
     """Main dashboard application."""
     st.set_page_config(
@@ -97,18 +104,34 @@ def main():
     fig_trend.update_traces(hovertemplate="Month: %{x|%b %Y}<br>Sales: $%{y:,.0f}<extra></extra>")
     st.plotly_chart(fig_trend, use_container_width=True)
 
-    # Sales by Category Chart
-    st.subheader("Sales by Category")
-    category_sales = calculate_category_sales(df)
-    fig_category = px.bar(
-        category_sales,
-        x="sales",
-        y="category",
-        orientation="h",
-        labels={"sales": "Sales Amount", "category": "Category"},
-    )
-    fig_category.update_traces(hovertemplate="Category: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
-    st.plotly_chart(fig_category, use_container_width=True)
+    # Sales by Category and Region Charts (side by side)
+    col_cat, col_reg = st.columns(2)
+
+    with col_cat:
+        st.subheader("Sales by Category")
+        category_sales = calculate_category_sales(df)
+        fig_category = px.bar(
+            category_sales,
+            x="sales",
+            y="category",
+            orientation="h",
+            labels={"sales": "Sales Amount", "category": "Category"},
+        )
+        fig_category.update_traces(hovertemplate="Category: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
+        st.plotly_chart(fig_category, use_container_width=True)
+
+    with col_reg:
+        st.subheader("Sales by Region")
+        region_sales = calculate_region_sales(df)
+        fig_region = px.bar(
+            region_sales,
+            x="sales",
+            y="region",
+            orientation="h",
+            labels={"sales": "Sales Amount", "region": "Region"},
+        )
+        fig_region.update_traces(hovertemplate="Region: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
+        st.plotly_chart(fig_region, use_container_width=True)
 
 
 if __name__ == "__main__":

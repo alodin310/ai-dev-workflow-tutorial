@@ -1,0 +1,23 @@
+[project]
+name = "ecommerce-sales-dashboard"
+version = "0.1.0"
+description = "Interactive sales analytics dashboard for ShopSmart e-commerce data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.31.0",
+    "pandas>=2.2.0",
+    "plotly>=5.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.2.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

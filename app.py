@@ -55,6 +55,13 @@ def calculate_monthly_sales(df: pd.DataFrame) -> pd.DataFrame:
     return monthly
 
 
+def calculate_category_sales(df: pd.DataFrame) -> pd.DataFrame:
+    """Calculate total sales by product category, sorted descending."""
+    category = df.groupby("category")["total_amount"].sum().reset_index()
+    category.columns = ["category", "sales"]
+    return category.sort_values("sales", ascending=True)
+
+
 def main():
     """Main dashboard application."""
     st.set_page_config(
@@ -89,6 +96,19 @@ def main():
     )
     fig_trend.update_traces(hovertemplate="Month: %{x|%b %Y}<br>Sales: $%{y:,.0f}<extra></extra>")
     st.plotly_chart(fig_trend, use_container_width=True)
+
+    # Sales by Category Chart
+    st.subheader("Sales by Category")
+    category_sales = calculate_category_sales(df)
+    fig_category = px.bar(
+        category_sales,
+        x="sales",
+        y="category",
+        orientation="h",
+        labels={"sales": "Sales Amount", "category": "Category"},
+    )
+    fig_category.update_traces(hovertemplate="Category: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
+    st.plotly_chart(fig_category, use_container_width=True)
 
 
 if __name__ == "__main__":

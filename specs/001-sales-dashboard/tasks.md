@@ -89,10 +89,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Implement calculate_category_sales(df) function grouping by category and summing total_amount in app.py
-- [ ] T019 [US3] Create category bar chart using plotly.express.bar() with horizontal orientation in app.py
-- [ ] T020 [US3] Sort bars by sales value descending (highest at top) in app.py
-- [ ] T021 [US3] Add chart title "Sales by Category" and configure tooltips in app.py
+- [x] T018 [US3] Implement calculate_category_sales(df) function grouping by category and summing total_amount in app.py
+- [x] T019 [US3] Create category bar chart using plotly.express.bar() with horizontal orientation in app.py
+- [x] T020 [US3] Sort bars by sales value descending (highest at top) in app.py
+- [x] T021 [US3] Add chart title "Sales by Category" and configure tooltips in app.py
 
 **Checkpoint**: User Story 3 complete - category breakdown chart displays correctly
 

@@ -53,11 +53,11 @@
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Implement calculate_total_sales(df) function returning sum of total_amount in app.py
-- [ ] T009 [US1] Implement calculate_total_orders(df) function returning count of unique order_ids in app.py
-- [ ] T010 [US1] Add KPI display section using st.columns() and st.metric() with formatted values in app.py
-- [ ] T011 [US1] Format Total Sales as currency with dollar sign and thousand separators (e.g., $650,000) in app.py
-- [ ] T012 [US1] Format Total Orders with thousand separators in app.py
+- [x] T008 [US1] Implement calculate_total_sales(df) function returning sum of total_amount in app.py
+- [x] T009 [US1] Implement calculate_total_orders(df) function returning count of unique order_ids in app.py
+- [x] T010 [US1] Add KPI display section using st.columns() and st.metric() with formatted values in app.py
+- [x] T011 [US1] Format Total Sales as currency with dollar sign and thousand separators (e.g., $650,000) in app.py
+- [x] T012 [US1] Format Total Orders with thousand separators in app.py
 
 **Checkpoint**: User Story 1 complete - KPIs visible at top of dashboard, correctly formatted
 

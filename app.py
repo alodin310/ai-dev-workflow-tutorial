@@ -31,6 +31,21 @@ def load_data() -> pd.DataFrame:
     return df
 
 
+def calculate_total_sales(df: pd.DataFrame) -> float:
+    """Calculate total sales from all transactions."""
+    return df["total_amount"].sum()
+
+
+def calculate_total_orders(df: pd.DataFrame) -> int:
+    """Calculate total number of unique orders."""
+    return df["order_id"].nunique()
+
+
+def format_currency(value: float) -> str:
+    """Format value as currency with dollar sign and thousand separators."""
+    return f"${value:,.0f}"
+
+
 def main():
     """Main dashboard application."""
     st.set_page_config(
@@ -44,7 +59,15 @@ def main():
     # Load data
     df = load_data()
 
-    st.success(f"Loaded {len(df):,} transactions")
+    # KPI Section
+    total_sales = calculate_total_sales(df)
+    total_orders = calculate_total_orders(df)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.metric(label="Total Sales", value=format_currency(total_sales))
+    with col2:
+        st.metric(label="Total Orders", value=f"{total_orders:,}")
 
 
 if __name__ == "__main__":

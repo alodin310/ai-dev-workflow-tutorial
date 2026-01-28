@@ -120,11 +120,11 @@
 
 **Purpose**: Final refinements for professional appearance and deployment readiness
 
-- [ ] T027 Apply consistent Plotly theme (plotly_white) across all charts in app.py
-- [ ] T028 Add professional color scheme for charts (accessible, business-appropriate) in app.py
-- [ ] T029 Verify dashboard layout follows visual hierarchy: KPIs → Trend → Breakdowns in app.py
-- [ ] T030 Test dashboard loads within 5 seconds with sample data
-- [ ] T031 Validate quickstart.md instructions work end-to-end in specs/001-sales-dashboard/quickstart.md
+- [x] T027 Apply consistent Plotly theme (plotly_white) across all charts in app.py
+- [x] T028 Add professional color scheme for charts (accessible, business-appropriate) in app.py
+- [x] T029 Verify dashboard layout follows visual hierarchy: KPIs → Trend → Breakdowns in app.py
+- [x] T030 Test dashboard loads within 5 seconds with sample data
+- [x] T031 Validate quickstart.md instructions work end-to-end in specs/001-sales-dashboard/quickstart.md
 
 ---
 

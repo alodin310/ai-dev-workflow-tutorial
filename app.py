@@ -100,6 +100,8 @@ def main():
         x="month",
         y="sales",
         labels={"month": "Month", "sales": "Sales Amount"},
+        template="plotly_white",
+        color_discrete_sequence=["#2E86AB"],
     )
     fig_trend.update_traces(hovertemplate="Month: %{x|%b %Y}<br>Sales: $%{y:,.0f}<extra></extra>")
     st.plotly_chart(fig_trend, use_container_width=True)
@@ -116,6 +118,8 @@ def main():
             y="category",
             orientation="h",
             labels={"sales": "Sales Amount", "category": "Category"},
+            template="plotly_white",
+            color_discrete_sequence=["#A23B72"],
         )
         fig_category.update_traces(hovertemplate="Category: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
         st.plotly_chart(fig_category, use_container_width=True)
@@ -129,6 +133,8 @@ def main():
             y="region",
             orientation="h",
             labels={"sales": "Sales Amount", "region": "Region"},
+            template="plotly_white",
+            color_discrete_sequence=["#F18F01"],
         )
         fig_region.update_traces(hovertemplate="Region: %{y}<br>Sales: $%{x:,.0f}<extra></extra>")
         st.plotly_chart(fig_region, use_container_width=True)

@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 # Constants
@@ -46,6 +47,14 @@ def format_currency(value: float) -> str:
     return f"${value:,.0f}"
 
 
+def calculate_monthly_sales(df: pd.DataFrame) -> pd.DataFrame:
+    """Calculate total sales aggregated by month."""
+    monthly = df.groupby(df["date"].dt.to_period("M"))["total_amount"].sum().reset_index()
+    monthly.columns = ["month", "sales"]
+    monthly["month"] = monthly["month"].dt.to_timestamp()
+    return monthly
+
+
 def main():
     """Main dashboard application."""
     st.set_page_config(
@@ -68,6 +77,18 @@ def main():
         st.metric(label="Total Sales", value=format_currency(total_sales))
     with col2:
         st.metric(label="Total Orders", value=f"{total_orders:,}")
+
+    # Sales Trend Chart
+    st.subheader("Sales Trend Over Time")
+    monthly_sales = calculate_monthly_sales(df)
+    fig_trend = px.line(
+        monthly_sales,
+        x="month",
+        y="sales",
+        labels={"month": "Month", "sales": "Sales Amount"},
+    )
+    fig_trend.update_traces(hovertemplate="Month: %{x|%b %Y}<br>Sales: $%{y:,.0f}<extra></extra>")
+    st.plotly_chart(fig_trend, use_container_width=True)
 
 
 if __name__ == "__main__":

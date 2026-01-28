@@ -71,11 +71,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] Implement calculate_monthly_sales(df) function grouping by month and summing total_amount in app.py
-- [ ] T014 [US2] Create sales trend line chart using plotly.express.line() in app.py
-- [ ] T015 [US2] Add chart title "Sales Trend Over Time" and axis labels (Month, Sales Amount) in app.py
-- [ ] T016 [US2] Configure interactive tooltips to show exact sales value on hover in app.py
-- [ ] T017 [US2] Display trend chart below KPIs using st.plotly_chart() with use_container_width=True in app.py
+- [x] T013 [US2] Implement calculate_monthly_sales(df) function grouping by month and summing total_amount in app.py
+- [x] T014 [US2] Create sales trend line chart using plotly.express.line() in app.py
+- [x] T015 [US2] Add chart title "Sales Trend Over Time" and axis labels (Month, Sales Amount) in app.py
+- [x] T016 [US2] Configure interactive tooltips to show exact sales value on hover in app.py
+- [x] T017 [US2] Display trend chart below KPIs using st.plotly_chart() with use_container_width=True in app.py
 
 **Checkpoint**: User Story 2 complete - line chart displays monthly trend with tooltips
 
